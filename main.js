@@ -113,13 +113,13 @@ function checkout() {
     const qtyInput = document.getElementById('quantity');
 
     if (!itemInput) {
-        alert("Item ID not found!");
+        alert("Item ID not found !");
         return;
     }
 
     const itemId = itemInput.value.trim();
     if (itemId === "") {
-        alert("Vui lòng nhập Item ID!");
+        alert("Item ID を 入力してください!");
         return;
     }
 
@@ -133,7 +133,7 @@ function checkout() {
     })
     .then(res => res.text())
     .then(data => {
-        alert("✅ Lưu thành công");
+        alert("ok");
         itemInput.value = "";
         if (qtyInput) qtyInput.value = "1";
     })

@@ -14,12 +14,16 @@ body {
 .container {
     width: 320px;
     margin: 40px auto;
+    border: solid 2px black;
+    padding: 20px;
+    background: #fff; /* Thêm nền trắng để nhìn rõ hơn */
 }
 
 h1 {
     font-size: 28px;
     font-weight: bold;
     margin-bottom: 20px;
+    text-align: center;
 }
 
 .display {
@@ -31,7 +35,30 @@ h1 {
     padding: 10px;
     border: 4px solid #00ff00;
     box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+/* Thêm CSS cho các trường nhập liệu mới */
+.inputs {
+    display: flex;
+    justify-content: space-between;
     margin-bottom: 15px;
+}
+
+.inputs input {
+    height: 30px;
+    font-size: 16px;
+    padding: 5px;
+    border: 1px solid #999;
+    box-sizing: border-box;
+}
+
+#itemId {
+    width: 65%;
+}
+
+#quantity {
+    width: 30%;
 }
 
 .buttons {
@@ -59,48 +86,54 @@ button:hover {
 .wide {
     grid-column: span 2;
 }
+
+/* Thêm hiệu ứng màu sắc khi bấm nút (khớp với JS của bạn) */
+.active-operator, .active-number {
+    background: #ccc;
+    border-color: #333;
+}
 </style>
 <script src="main.js" defer></script>
 
 </head>
 <body>
 
-<div class="container">
-    <h1>YSEレジ</h1>
+    <div class="container">
+        <h1>YSEレジ</h1>
 
-    <div id="display" class="display">0</div>
+        <div id="display" class="display">0</div>
+        
+        <div class="inputs">
+            <input type="text" id="itemId" placeholder="Item ID">
+            <input type="number" id="quantity" placeholder="SL" value="1" min="1">
+        </div>
+        
+        <div class="buttons">
 
-    <div class="buttons">
+            <button onclick="clearDisplay()" class="wide">AC</button>
+            <button class="wide" onclick="handleOperator('tax')">税込み</button>
 
-        <!-- Hàng 1 -->
-        <button onclick="clearDisplay()" class="wide">AC</button>
-        <button class="wide" onclick="handleOperator('tax')">税込み</button>
+            <button onclick="appendNumber('7', this)">7</button>
+            <button onclick="appendNumber('8', this)">8</button>
+            <button onclick="appendNumber('9', this)">9</button>
+            <button onclick="handleOperator('*', this)">×</button>
 
-        <!-- Hàng 2 -->
-        <button onclick="appendNumber('7', this)">7</button>
-        <button onclick="appendNumber('8', this)">8</button>
-        <button onclick="appendNumber('9', this)">9</button>
-        <button onclick="handleOperator('*', this)">×</button>
+            <button onclick="appendNumber('4', this)">4</button>
+            <button onclick="appendNumber('5', this)">5</button>
+            <button onclick="appendNumber('6', this)">6</button>
+            <button onclick="handleOperator('+', this)">＋</button>
 
-        <!-- Hàng 3 -->
-        <button onclick="appendNumber('4', this)">4</button>
-        <button onclick="appendNumber('5', this)">5</button>
-        <button onclick="appendNumber('6', this)">6</button>
-        <button onclick="handleOperator('+', this)">＋</button>
+            <button onclick="appendNumber('1', this)">1</button>
+            <button onclick="appendNumber('2', this)">2</button>
+            <button onclick="appendNumber('3', this)">3</button>
+            <button class="equal" onclick="calculate()">＝</button>
 
-        <!-- Hàng 4 -->
-        <button onclick="appendNumber('1', this)">1</button>
-        <button onclick="appendNumber('2', this)">2</button>
-        <button onclick="appendNumber('3', this)">3</button>
-        <button class="equal" onclick="calculate()">＝</button>
+            <button onclick="appendNumber('0', this)">0</button>
+            <button onclick="checkout()">売上</button>
+            <button onclick="total()">計上</button>
 
-        <!-- Hàng 5 -->
-        <button onclick="appendNumber('0', this)">0</button>
-        <button onclick="checkout()">売上</button>
-        <button onclick="total()">計上</button>
-
+        </div>
     </div>
-</div>
 
 </body>
 </html>
